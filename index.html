@@ -184,6 +184,9 @@ dialog::backdrop { background: #06100ce7; }
 .detail-series { color: var(--jade); }
 .detail-english { color: var(--muted); overflow-wrap: anywhere; }
 .detail-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+#detail-dialog[data-view="work"] .detail-media { background: #101713; }
+.detail-catalog-link { margin-top: .75rem; color: var(--muted); font-size: .83rem; text-decoration: underline; text-underline-offset: .25rem; }
+.detail-catalog-link:hover { color: var(--ink); }
 .detail button:disabled { opacity: .42; cursor: default; }
 .editor { width: min(32rem, calc(100% - 2rem)); padding: clamp(1.05rem,3vw,2rem); }
 .editor h2 { font: 400 1.8rem/1.25 var(--serif); }
@@ -317,6 +320,7 @@ dialog::backdrop { background: #06100ce7; }
         <button class="secondary" type="button" id="previous-model">上一件</button>
         <button class="secondary" type="button" id="next-model">下一件</button>
       </div>
+      <a id="detail-catalog-link" class="detail-catalog-link" hidden>所属馆藏</a>
     </div>
   </div>
 </dialog>
@@ -357,6 +361,7 @@ const detail = {
   close: element("detail-close"),
   actions: element("detail-actions"),
   related: element("detail-related"),
+  catalogLink: element("detail-catalog-link"),
   angle: element("detail-angle"),
   previous: element("previous-model"),
   next: element("next-model")
@@ -373,6 +378,7 @@ const editor = {
 };
 let activeRoom = "all";
 let routeMode = "home";
+let linkedCatalogId = "";
 let shown = [];
 let detailItems = [];
 let detailIndex = 0;
@@ -387,10 +393,14 @@ for (const wing of ["science", "fantasy"]) {
 }
 
 function route() {
-  const hash = location.hash.slice(1);
+  const [hash, modelId] = location.hash.slice(1).split("/");
   const isCatalog = ["collection", "science", "fantasy"].includes(hash);
   const nextMode = isCatalog ? "catalog" : "home";
-  if (nextMode !== routeMode) search.value = "";
+  const linkedModel = hash === "collection" && collection.find(model => model.id === modelId);
+  if (nextMode !== routeMode || linkedModel || linkedCatalogId) {
+    search.value = linkedModel ? (linkedModel.english || linkedModel.name) : "";
+  }
+  linkedCatalogId = linkedModel ? linkedModel.id : "";
   routeMode = nextMode;
   home.hidden = isCatalog;
   catalog.hidden = !isCatalog;
@@ -512,19 +522,21 @@ function showDetail(index) {
   detailIndex = index;
   detailPhotos = [record.image, ...(record.additionalImages || [])];
   showDetailPhoto(0);
+  detail.dialog.dataset.view = record.status ? "work" : "catalog";
   detail.title.textContent = record.name;
   detail.category.textContent = record.status || [record.series, record.progress].filter(Boolean).join(" · ");
   detail.english.textContent = record.english || "";
   detail.english.hidden = !record.english || record.english === record.name;
   const matchingModel = collection.find(model => model.id === record.collectionId);
-  const relatedRecords = matchingModel
-    ? [matchingModel]
-    : works.filter(work => work.collectionId === record.id && work.image);
+  detail.catalogLink.hidden = !matchingModel;
+  if (matchingModel) detail.catalogLink.href = "#collection/" + matchingModel.id;
+  else detail.catalogLink.removeAttribute("href");
+  const relatedRecords = works.filter(work => work.collectionId === record.id && work.image);
   detail.related.replaceChildren(...relatedRecords.map(related => {
     const button = document.createElement("button");
     button.className = "secondary";
     button.type = "button";
-    button.textContent = matchingModel ? "查看馆藏 · 官方参考" : "查看我的涂装";
+    button.textContent = "查看我的涂装";
     if (relatedRecords.length > 1) button.textContent += " · " + related.name;
     button.addEventListener("click", () => {
       detailItems = relatedRecords;
@@ -590,6 +602,8 @@ function downloadGallery() {
   for (const popup of page.querySelectorAll("dialog")) popup.removeAttribute("open");
   page.querySelector("#detail-angle").hidden = true;
   page.querySelector("#detail-related").replaceChildren();
+  page.querySelector("#detail-catalog-link").hidden = true;
+  page.querySelector("#detail-catalog-link").removeAttribute("href");
   page.querySelector("#detail-image").removeAttribute("src");
   page.querySelector("#detail-image").setAttribute("alt", "");
   page.querySelector("#home").hidden = false;
@@ -636,6 +650,10 @@ editor.form.addEventListener("submit", async event => {
 
 for (const button of filters) {
   button.addEventListener("click", () => {
+    if (linkedCatalogId) {
+      search.value = "";
+      linkedCatalogId = "";
+    }
     activeRoom = button.dataset.room;
     const hash = activeRoom === "all" ? "collection" : activeRoom;
     history.replaceState(null, "", "#" + hash);
@@ -650,6 +668,7 @@ element("nav-catalog").addEventListener("click", () => {
 });
 search.addEventListener("input", renderCatalog);
 detail.close.addEventListener("click", () => detail.dialog.close());
+detail.catalogLink.addEventListener("click", () => detail.dialog.close());
 detail.angle.addEventListener("click", () => showDetailPhoto((detailPhotoIndex + 1) % detailPhotos.length));
 detail.previous.addEventListener("click", () => showDetail(detailIndex - 1));
 detail.next.addEventListener("click", () => showDetail(detailIndex + 1));
