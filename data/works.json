@@ -1,0 +1,35 @@
+[
+  {
+    "id": "w-aeldari-war-walker",
+    "name": "Aeldari War Walker",
+    "status": "已完成",
+    "collectionId": "M034",
+    "image": "assets/images/gallery/w-aeldari-war-walker.webp",
+    "additionalImages": [
+      "assets/images/gallery/w-aeldari-war-walker-angle-2.webp",
+      "assets/images/gallery/w-aeldari-war-walker-angle-3.webp"
+    ]
+  },
+  {
+    "id": "w-red-corsairs-reave-captain",
+    "name": "Red Corsairs Reave-Captain",
+    "status": "已完成",
+    "collectionId": "M033",
+    "image": "assets/images/gallery/w-red-corsairs-reave-captain.webp",
+    "additionalImages": [
+      "assets/images/gallery/w-red-corsairs-reave-captain-angle-2.webp"
+    ]
+  },
+  {
+    "id": "w-goltan",
+    "name": "Goltan the Relentless",
+    "status": "已完成",
+    "image": null
+  },
+  {
+    "id": "w-saurus",
+    "name": "蜥蜴人战士",
+    "status": "涂装中",
+    "image": null
+  }
+]

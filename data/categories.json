@@ -1,0 +1,5 @@
+{
+  "all": { "title": "馆藏图鉴", "label": "全部" },
+  "science": { "title": "科幻展厅", "label": "科幻" },
+  "fantasy": { "title": "奇幻展厅", "label": "奇幻" }
+}
