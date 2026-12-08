@@ -91,7 +91,14 @@ img { display: block; width: 100%; }
 .work-copy strong { font-weight: 560; line-height: 1.43; overflow-wrap: anywhere; }
 .work-status { color: var(--jade); border: 1px solid #55775a; padding: .1rem .42rem; white-space: nowrap; font-size: .77rem; }
 .work[data-status="涂装中"] .work-status { color: var(--gilt); border-color: #74684a; }
-.work-image { height: clamp(12rem,27vw,24rem); object-fit: contain; background: #0d1410; }
+.work-media { position: relative; display: block; isolation: isolate; overflow: hidden; aspect-ratio: 5 / 3; background: #0d1410; }
+.work-backdrop { position: absolute; inset: -18%; width: 136%; height: 136%; object-fit: cover; filter: blur(clamp(2.5rem, 6vw, 5.5rem)) saturate(.24) brightness(.92); }
+.work-media::after { content: ""; position: absolute; inset: 0; z-index: 2; background: radial-gradient(ellipse at 50% 45%, transparent 45%, #1016107a); pointer-events: none; }
+.work-image {
+  position: absolute; z-index: 1; top: 0; left: 50%; width: auto; height: 100%; max-width: 100%;
+  object-fit: contain; translate: -50% 0; scale: var(--cover-zoom, 1);
+  mask-image: linear-gradient(90deg, transparent, #000 16%, #000 94%, transparent);
+}
 .studio-open, .secondary {
   color: var(--ink);
   border: 1px solid #536a54;
@@ -206,6 +213,7 @@ dialog::backdrop { background: #06100ce7; }
   .hero h1 { font-size: clamp(2.95rem,11.4vw,4.6rem); letter-spacing: .095em; text-indent: .095em; }
   .hero-seal { width: 2.66rem; height: 2.66rem; margin-bottom: 1.66rem; }
   .wings, .works-grid { grid-template-columns: minmax(0,1fr); gap: .68rem; }
+  .work-media { aspect-ratio: 4 / 3; }
   .wing { min-height: 12.1rem; }
   .model-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .59rem; }
   .model-caption { min-height: 5rem; padding: .6rem; }

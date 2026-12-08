@@ -152,11 +152,18 @@ async function startGallery() {
         tile.type = "button";
         tile.dataset.photo = "";
         tile.setAttribute("aria-label", "查看作品 " + work.name);
+        const media = document.createElement("span");
+        media.className = "work-media";
         const photo = document.createElement("img");
         photo.className = "work-image";
         photo.alt = "";
+        photo.loading = index < 2 ? "eager" : "lazy";
         photo.src = work.image;
-        tile.append(photo);
+        const backdrop = photo.cloneNode(false);
+        backdrop.className = "work-backdrop";
+        if (typeof work.coverZoom === "number") photo.style.setProperty("--cover-zoom", work.coverZoom);
+        media.append(backdrop, photo);
+        tile.append(media);
         tile.addEventListener("click", () => openDetail(photographed, photographed.indexOf(work), tile));
       }
       const copy = document.createElement("span");
@@ -266,9 +273,11 @@ async function startGallery() {
     window.scrollTo(0, 0);
   });
   installEditor(element, works, async (existing, updated) => {
+    const replacement = { ...existing, ...updated };
+    if (existing?.image !== updated.image) delete replacement.coverZoom;
     const next = existing
-      ? works.map(work => work === existing ? { ...work, ...updated } : work)
-      : [...works, updated];
+      ? works.map(work => work === existing ? replacement : work)
+      : [...works, replacement];
     await downloadGallery({ collection, works: next, categories });
     works.splice(0, works.length, ...next);
     renderWorks();

@@ -1,7 +1,8 @@
 [
   {
     "id": "w-aeldari-war-walker",
-    "name": "Aeldari War Walker",
+    "name": "战争行者",
+    "english": "Aeldari War Walker",
     "status": "已完成",
     "collectionId": "M034",
     "image": "assets/images/gallery/w-aeldari-war-walker.webp",
@@ -12,27 +13,32 @@
   },
   {
     "id": "w-red-corsairs-reave-captain",
-    "name": "Red Corsairs Reave-Captain",
+    "name": "红海盗劫掠舰长",
+    "english": "Red Corsairs Reave-Captain",
     "status": "已完成",
     "collectionId": "M033",
     "image": "assets/images/gallery/w-red-corsairs-reave-captain.webp",
+    "coverZoom": 1.24,
     "additionalImages": [
       "assets/images/gallery/w-red-corsairs-reave-captain-angle-2.webp"
     ]
   },
   {
     "id": "w-goltan",
-    "name": "Goltan the Relentless",
+    "name": "歼灭者",
+    "english": "Goltan the Relentless",
     "status": "已完成",
     "collectionId": "M017",
     "image": "assets/images/gallery/w-goltan.jpeg",
+    "coverZoom": 1.18,
     "additionalImages": [
       "assets/images/gallery/w-goltan-angle-2.jpeg"
     ]
   },
   {
     "id": "w-saurus",
-    "name": "蜥蜴人战士",
+    "name": "蜥人战士",
+    "english": "Saurus Warrior",
     "status": "已完成",
     "collectionId": "M016",
     "image": "assets/images/gallery/w-saurus.jpeg",
@@ -42,7 +48,8 @@
   },
   {
     "id": "w-death-rider",
-    "name": "克里格死亡骑兵",
+    "name": "死亡骑兵",
+    "english": "Death Riders",
     "status": "已完成",
     "collectionId": "M023",
     "image": "assets/images/gallery/w-death-rider.jpeg",
