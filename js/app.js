@@ -154,15 +154,15 @@ async function startGallery() {
         tile.setAttribute("aria-label", "查看作品 " + work.name);
         const media = document.createElement("span");
         media.className = "work-media";
-        const frame = document.createElement("span");
-        frame.className = "work-frame";
         const photo = document.createElement("img");
         photo.className = "work-image";
         photo.alt = "";
+        photo.loading = index < 2 ? "eager" : "lazy";
         photo.src = work.image;
+        const backdrop = photo.cloneNode(false);
+        backdrop.className = "work-backdrop";
         if (typeof work.coverZoom === "number") photo.style.setProperty("--cover-zoom", work.coverZoom);
-        frame.append(photo);
-        media.append(frame);
+        media.append(backdrop, photo);
         tile.append(media);
         tile.addEventListener("click", () => openDetail(photographed, photographed.indexOf(work), tile));
       }

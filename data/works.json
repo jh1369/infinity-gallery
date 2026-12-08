@@ -18,18 +18,19 @@
     "status": "已完成",
     "collectionId": "M033",
     "image": "assets/images/gallery/w-red-corsairs-reave-captain.webp",
-    "coverZoom": 1.12,
+    "coverZoom": 1.24,
     "additionalImages": [
       "assets/images/gallery/w-red-corsairs-reave-captain-angle-2.webp"
     ]
   },
   {
     "id": "w-goltan",
-    "name": "Goltan the Relentless",
+    "name": "歼灭者",
+    "english": "Goltan the Relentless",
     "status": "已完成",
     "collectionId": "M017",
     "image": "assets/images/gallery/w-goltan.jpeg",
-    "coverZoom": 1.12,
+    "coverZoom": 1.18,
     "additionalImages": [
       "assets/images/gallery/w-goltan-angle-2.jpeg"
     ]
