@@ -53,6 +53,10 @@ function validate({ collection, works, categories }, pending = new Map()) {
       } else {
         requireValue(["涂装中", "已完成"].includes(record.status), "未知作品进度 " + record.id);
         requireValue(record.collectionId === undefined || modelIds.has(record.collectionId), "关联的馆藏 ID 不存在 " + record.id);
+        if (record.coverZoom !== undefined) {
+          requireValue(present(record.image) && typeof record.coverZoom === "number" &&
+            record.coverZoom >= 1 && record.coverZoom <= 1.25, "作品封面缩放须在 1 至 1.25 之间 " + record.id);
+        }
       }
       if (record.additionalImages !== undefined) {
         requireValue(present(record.image) && Array.isArray(record.additionalImages) && record.additionalImages.every(present), "额外照片无效 " + record.id);
