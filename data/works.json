@@ -24,12 +24,31 @@
     "id": "w-goltan",
     "name": "Goltan the Relentless",
     "status": "已完成",
-    "image": null
+    "collectionId": "M017",
+    "image": "assets/images/gallery/w-goltan.jpeg",
+    "additionalImages": [
+      "assets/images/gallery/w-goltan-angle-2.jpeg"
+    ]
   },
   {
     "id": "w-saurus",
     "name": "蜥蜴人战士",
-    "status": "涂装中",
-    "image": null
+    "status": "已完成",
+    "collectionId": "M016",
+    "image": "assets/images/gallery/w-saurus.jpeg",
+    "additionalImages": [
+      "assets/images/gallery/w-saurus-angle-2.jpeg"
+    ]
+  },
+  {
+    "id": "w-death-rider",
+    "name": "克里格死亡骑兵",
+    "status": "已完成",
+    "collectionId": "M023",
+    "image": "assets/images/gallery/w-death-rider.jpeg",
+    "additionalImages": [
+      "assets/images/gallery/w-death-rider-angle-2.jpeg",
+      "assets/images/gallery/w-death-rider-angle-3.jpeg"
+    ]
   }
 ]
