@@ -1,121 +1,48 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a110e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>无限回廊 · INFINITY</title>
-<link rel="stylesheet" href="css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081310">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="无限回廊 · Echo 的微缩模型涂装作品集。回廊、作品与涂装年表。">
+  <title>无限回廊 · INFINITY</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/crest.svg">
+  <link rel="preload" href="./assets/fonts/gallery.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/work.css">
+  <script defer src="./js/viewer.js"></script>
+  <script defer src="./js/app.js"></script>
 </head>
-<body id="top">
-<a class="skip" href="#works">跳到个人涂装</a>
-<header class="wrap masthead">
-  <a class="signature" href="#top" aria-label="回到回廊首页"><span class="mark" aria-hidden="true"></span></a>
-  <nav aria-label="页面导航">
-    <a href="#top" id="nav-home">回廊</a>
-    <a href="#works" id="nav-works">我的涂装</a>
-    <a href="#collection" id="nav-catalog">馆藏图鉴</a>
-  </nav>
-  <span class="header-count" id="header-count"></span>
-</header>
-<main class="wrap">
-  <p class="empty" id="load-error" role="alert" hidden>馆藏数据暂时无法载入。请刷新重试，或通过本地 HTTP 服务打开网站。</p>
-  <div id="home" class="route-home">
-    <section class="hero" aria-labelledby="gallery-title">
-      <img class="hero-image" src="assets/images/ui/home-hero.webp" alt="" fetchpriority="high">
-      <span class="hero-shade" aria-hidden="true"></span><span class="hero-frame" aria-hidden="true"></span>
-      <div class="hero-content">
-        <span class="hero-seal" aria-hidden="true"></span>
-        <h1 id="gallery-title">无限回廊</h1>
-        <p lang="en">INFINITY</p>
-        <a class="hero-action" href="#works">查看我的涂装</a>
-      </div>
-    </section>
-    <section class="section" id="works" aria-labelledby="works-title">
-      <div class="section-heading">
-        <h2 id="works-title">我的涂装</h2>
-        <button class="studio-open" id="open-studio" type="button">添加作品照片</button>
-      </div>
-      <div class="works-grid" id="work-grid"></div>
-    </section>
-    <section class="section" id="halls" aria-labelledby="halls-title">
-      <div class="section-heading"><h2 id="halls-title">展厅入口</h2></div>
-      <div class="wings">
-        <a class="wing wing--science" href="#science">
-          <img src="assets/images/ui/science-wing.webp" alt="" loading="lazy">
-          <div class="wing-copy">
-            <h3>科幻展厅</h3>
-            <p>战锤40K · 荷鲁斯之乱 · 巢都 · 星际争霸</p>
-            <span class="wing-count" id="science-count"></span>
-          </div>
-        </a>
-        <a class="wing wing--fantasy" href="#fantasy">
-          <img src="assets/images/ui/fantasy-wing.webp" alt="" loading="lazy">
-          <div class="wing-copy">
-            <h3>奇幻展厅</h3>
-            <p>西格玛时代 · 战锤旧世界 · Kingdom Death · Moonstone</p>
-            <span class="wing-count" id="fantasy-count"></span>
-          </div>
-        </a>
-      </div>
-    </section>
-    <noscript><p class="empty">请允许浏览器在本地运行 JavaScript，以浏览馆藏。</p></noscript>
-  </div>
-  <section class="route-catalog" id="collection" aria-labelledby="catalog-title" hidden>
-    <div class="catalog-head">
-      <a class="catalog-back" href="#halls">返回展厅入口</a>
-      <h1 id="catalog-title">馆藏图鉴</h1>
-    </div>
-    <div class="catalog-tools">
-      <div class="filters" role="group" aria-label="筛选展厅"></div>
-      <label class="search">
-        <span class="sr">搜索馆藏</span><span class="search-icon" aria-hidden="true"></span>
-        <input id="catalog-search" type="search" placeholder="搜索模型或系列">
-      </label>
-    </div>
-    <p class="result-count" id="result-count" aria-live="polite"></p>
-    <div class="model-grid" id="model-grid"></div>
-    <p class="empty" id="no-results" hidden>没有找到匹配的模型。</p>
-  </section>
-</main>
-<footer class="wrap footer"><a id="back-top" href="#top">回到顶部</a></footer>
-<dialog id="detail-dialog" aria-labelledby="detail-title">
-  <div class="detail">
-    <div class="detail-media"><img id="detail-image" alt=""></div>
-    <div class="detail-right">
-      <button class="secondary detail-close" id="detail-close" type="button">关闭</button>
-      <p class="detail-series" id="detail-series"></p>
-      <h2 id="detail-title"></h2>
-      <p class="detail-english" id="detail-english"></p>
-      <button class="secondary" id="detail-angle" type="button" hidden>切换照片</button>
-      <p class="detail-english" id="detail-photo-note" hidden></p>
-      <div class="detail-actions" id="detail-related" role="group" aria-label="关联作品与馆藏" hidden></div>
-      <div class="detail-actions" id="detail-actions" role="group" aria-label="浏览相邻模型">
-        <button class="secondary" type="button" id="previous-model">上一件</button>
-        <button class="secondary" type="button" id="next-model">下一件</button>
-      </div>
-      <a id="detail-catalog-link" class="detail-catalog-link" hidden>所属馆藏</a>
-    </div>
-  </div>
-</dialog>
-<dialog id="studio-dialog" class="editor" aria-labelledby="studio-title">
-  <h2 id="studio-title">添加作品照片</h2>
-  <form id="studio-form">
-    <label>作品<select id="choose-work" required></select></label>
-    <label>名称<input id="work-name" maxlength="80" required></label>
-    <label>进度<select id="work-status"><option>涂装中</option><option>已完成</option></select></label>
-    <label>实拍照片<input id="work-photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif"></label>
-    <small>保存时会下载包含新照片的 HTML 文件。</small>
-    <p class="editor-message" id="studio-message" role="status" hidden></p>
-    <div class="editor-actions">
-      <button id="cancel-studio" class="secondary" type="button">取消</button>
-      <button id="save-studio" class="primary" type="submit">下载更新版</button>
-    </div>
-  </form>
-</dialog>
-<script defer src="js/export.js"></script>
-<script defer src="js/editor.js"></script>
-<script defer src="js/app.js"></script>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="star" viewBox="0 0 20 24"><path fill="currentColor" stroke="none" d="M10 0Q11 11 20 12Q11 13 10 24Q9 13 0 12Q9 11 10 0"/></symbol>
+      <symbol id="crest" viewBox="0 0 36 42">
+        <path d="M18 1V9M18 33V41M18 4L33 21L18 38L3 21Z M18 10L28 21L18 32L8 21Z M0 21H8M28 21H36" stroke-width="1"/>
+        <use href="#star" x="11.5" y="12" width="13" height="18"/>
+      </symbol>
+      <symbol id="share" viewBox="0 0 24 24"><path d="M5 10H3.5V22H20.5V10H19M12 15V2M7 7L12 2L17 7"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="M15.5 4L7.5 12L15.5 20"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M8.5 4L16.5 12L8.5 20"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12H19"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+      <clipPath id="vault" clipPathUnits="objectBoundingBox"><path d="M0 1V.422C0 .21 .29 .09 .5 0C.71 .09 1 .21 1 .422V1Z"/></clipPath>
+    </defs>
+  </svg>
+  <a class="skip" href="#content">跳到正文</a>
+  <header id="mast">
+    <nav aria-label="主导航">
+      <a class="wordmark" href="#home" aria-label="无限回廊首页"><svg class="icon"><use href="#crest"/></svg>INFINITY</a>
+      <div class="links"><a href="#home">回廊</a><a href="#works">作品</a><a href="#timeline">年表</a></div>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1"><div class="loading" role="status">无限回廊</div></main>
+  <footer><a class="seal" href="#home"><svg class="icon"><use href="#crest"/></svg><span>INFINITY &nbsp; / &nbsp; ECHO</span></a></footer>
+  <div id="notice" role="status"></div>
+  <dialog id="viewer" aria-label="全屏鉴赏"></dialog>
+  <noscript>请开启 JavaScript 以浏览作品。</noscript>
 </body>
 </html>

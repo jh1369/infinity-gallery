@@ -1,86 +1,31 @@
-# 无限回廊 · Infinity Gallery
+# 无限回廊 · INFINITY 2.0
 
-个人微缩模型馆藏与涂装作品网站。网页、样式、脚本、数据和图片由 GitHub Pages 从仓库根目录静态提供。
+Echo 的微缩涂装作品集。使用静态 HTML、CSS、原生 JavaScript，不依赖外部图片服务。GitHub Pages 从 main 根目录发布。
 
-## 本地预览与部署
+## 正式站结构
 
-使用 Node.js 20 或更高版本。无需安装 npm 依赖。
+- _source/works.json 保存维护用记录，延续 v1 的 ID、主图、附图、缩放参数与关联字段。首页按完工时间倒序每 8 秒轮换，手动切换后暂停。_source/curation.json 单独配置下方的精选作品。
+- data/works.json 由脚本生成，使用字段白名单。访客端没有馆藏列表、购买记录或编辑器。
+- js/app.js 管理导航、瀑布流、年表与照片切换。js/viewer.js 集中处理大图、键盘与手势。
+- css/main.css 与 css/work.css 分开维护站点和展厅样式。字体使用 Noto Serif CJK 与 Cormorant Garamond 的子集，许可随文件提供。
+- 首页 #home，作品 #works，年表 #timeline。作品链接示例为 #work/w-death-rider。照片序号从 1 开始，#work/w-death-rider/3 打开第三张图。
+- 缩略图在 assets/images/thumbs/。通过图片内容摘要命名。原图仍按原路径打开。更换图片时先核对脚本报告的旧资源，明确无引用后再移出发布目录。
 
-```sh
-node scripts/serve.mjs
-node scripts/maintain.mjs check
-```
+## 维护与验证
 
-在浏览器打开 [本地预览](http://127.0.0.1:8000/)。可在服务命令末尾指定其他端口。站点的 JSON 数据通过 HTTP 读取，直接双击仓库里的 `index.html` 会触发浏览器的文件访问限制。编辑器下载的独立 HTML 可以双击打开并在离线状态下使用。
+Node.js 20+，维护图片时使用 ImageMagick 7。运行网站无需安装依赖。
 
-部署时保持 GitHub Pages 的发布来源为正式分支根目录。所有资源路径都以页面或样式表为基准，支持项目站点子路径。提交数据更新前先运行检查，并在预览里打开相关卡片、详情和涂装照片。
+    node scripts/maintain.mjs build
+    node scripts/maintain.mjs check
+    node --test scripts/test-viewer.mjs
+    node scripts/serve.mjs
 
-## 目录
+普通本地预览地址为 http://127.0.0.1:8000/ 。在托管预览环境中使用环境提供的预览服务。生成便携 HTML 可运行 node scripts/offline.mjs ../infinity-offline.html 。导出文件可在浏览器内再次保存，包含作品照片和字体。不要上传到仓库。
 
-| 路径 | 用途 |
-| --- | --- |
-| `index.html` | 页面、导航和对话框结构 |
-| `css/main.css` | 原有样式、动效和响应式规则 |
-| `js/app.js` | 数据加载、导航、馆藏筛选、画廊与详情 |
-| `js/editor.js`、`js/export.js` | 作品编辑、照片转换和独立 HTML 导出 |
-| `data/collection.json` | 馆藏记录和检索词 |
-| `data/works.json` | 涂装记录及馆藏关联 |
-| `data/categories.json` | 展厅分类及筛选标签 |
-| `assets/images/collection/` | 馆藏主图及可选的 `thumbs/` 缩略图 |
-| `assets/images/gallery/` | 涂装主图与其他角度照片 |
-| `assets/images/ui/`、`assets/fonts/` | 界面图片和字体 |
-| `scripts/` | 本地预览、数据检查及旧版或导出作品导入 |
+## 新增作品
 
-## 新增馆藏
+复制最接近的作品记录并使用新 ID。设置唯一正整数 number、完成时间 completed、展厅 room（fantasy 或 science）、brand、series 和作品中英文名。主图 image 必须为实拍，additionalImages 用来追加不同角度、场景和特写。views 依次对应主图及每张附图，写入 kind 和简短 label。图片引用从 assets/images/gallery/ 开始。避免用数组下标推算作品编号。
 
-将图片放到 `assets/images/collection/`，在 `data/collection.json` 的数组中加入记录。数组顺序就是馆藏展示顺序。`room` 使用 `data/categories.json` 中的实际展厅键。`searchText` 用小写，加入模型别名、系列及中英文关键词，英文标点使用普通单引号和连字符。
+## 上线与回退
 
-```json
-{
-  "id": "M037",
-  "room": "fantasy",
-  "series": "西格玛时代",
-  "name": "示例模型",
-  "english": "Example Miniature",
-  "searchText": "示例模型 example miniature 西格玛时代 warhammer",
-  "image": "assets/images/collection/m037-example-miniature.webp",
-  "progress": "部分已涂"
-}
-```
-
-`english`、`progress` 与 `thumbnail` 可省略。为较大的主图提供 `thumbnail` 时，使用同名 WebP 放在 `assets/images/collection/thumbs/`，保持原比例，仅在文件明显更小时使用。馆藏详情始终打开原图。
-
-## 新增涂装作品
-
-把主图和可选的其他角度照片放到 `assets/images/gallery/`，在 `data/works.json` 的数组中添加记录。有照片的作品优先，并保持各组的原有顺序。`status` 使用 `涂装中` 或 `已完成`。`collectionId` 可省略，填写时须与对应的馆藏 `id` 完全一致。`photoNotes` 可省略，第一项对应主图，其后与附图顺序一致，空字符串可跳过单张照片的备注。暂未拍摄的作品可省略 `image` 与附图。
-
-```json
-{
-  "id": "w-example-miniature",
-  "name": "示例模型",
-  "status": "已完成",
-  "collectionId": "M037",
-  "image": "assets/images/gallery/w-example-miniature.webp",
-  "additionalImages": ["assets/images/gallery/w-example-miniature-angle-2.webp"],
-  "photoNotes": ["正面", "背面"]
-}
-```
-
-有 Games Workshop 官方中文名的作品可用中文填写 `name`，并用可选的 `english` 保存英文原名。涂装卡片用主图和同一照片的柔化背景构成横幅，点击详情可浏览未裁切的照片。主体留白过多时可用可选的 `coverZoom`（1 至 1.25）微调列表封面，并检查模型和底座是否完整。替换主图会重置之前的封面缩放。
-
-也可以使用网页的「添加作品照片」编辑或新增作品。编辑器会按原比例把上传照片缩小到最长边不超过 1500 像素，并生成 WebP（按浏览器实际编码输出）。点击「下载更新版」后，当前页面和下载的独立 HTML 会包含此次修改。要将它发布到仓库，先从旧版单文件或编辑器的下载文件中列出作品，再按 ID 预览和导入。
-
-```sh
-node scripts/maintain.mjs list-works "路径/无限回廊.html"
-node scripts/maintain.mjs import-work "路径/无限回廊.html" w-example-miniature
-node scripts/maintain.mjs import-work "路径/无限回廊.html" w-example-miniature --write
-node scripts/maintain.mjs check
-```
-
-导入按 ID 新增或更新一件作品，提取内嵌照片并复用字节相同的已有资源。检查会验证新记录的馆藏关联。需要补上关联时，可在导入后编辑 `collectionId`；若来源已包含关联，须先确认对应馆藏已存在。之后一并提交数据文件与相关图片。
-
-## 图片与保存约定
-
-文件名使用小写 ASCII、数字和连字符。馆藏采用 `m037-example-miniature.webp`，涂装采用 `w-example-miniature.webp`，其他角度追加 `-angle-2` 等。优先使用 WebP，必要时保留 PNG、JPEG 或 AVIF。内容相同的图片直接复用已有相对路径。仅替换为不同内容且需要保留旧链接时，可以使用含内容摘要的新文件名。
-
-网站依靠下载的独立 HTML 保存浏览器编辑结果。原站历史提交没有 Web Storage 或 IndexedDB 记录格式。已有独立 HTML 仍可离线打开，其中的作品也可用上述命令迁回数据文件。独立 HTML 内含全尺寸图片、字体、样式、脚本和数据，适合作离线副本，请保存在站点源码之外。
+正式站从 main 根目录发布。改动前检查远端最新提交，保留回退版本。发布后检查工作流和线上首页、长廊、年表、详情与全部照片。需要回退时使用新提交恢复备份树，避免重写历史。2.0 发布前的备份分支为 backup/pre-infinity-2-20261214。

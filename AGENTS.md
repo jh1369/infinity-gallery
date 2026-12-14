@@ -1,23 +1,13 @@
-# 无限回廊维护说明
+# 无限回廊 · INFINITY 2.0 维护
 
-保持现有页面、交互和视觉风格。站点是 GitHub Pages 根目录发布的静态网页，使用原生 HTML、CSS、JavaScript 和 JSON。
+这是 GitHub Pages 正式站。由 main 根目录发布。仅在用户授权时发布，改版前保留备份，提交后核对 Pages 部署和线上交互。公开仓库任何路径均不得放入个人库存、账单或私人笔记。
 
-## 从最小范围开始
+## 增量维护
 
-- 更新馆藏时先读 `data/collection.json` 的相关记录；需要分类键时读 `data/categories.json`。
-- 更新涂装时先读 `data/works.json`。只有验证关联 ID 时才查对应馆藏记录。
-- 新增记录的示例和导入命令在 `README.md`。添加数据和图片通常只涉及对应 JSON 和图片文件。
-- 旧提交和离线导出可能包含数 MB 的内嵌图片。通过本地脚本解析，不在日志中展开资源内容。
-
-## 数据与资源
-
-- 保留现有 ID、字段、数组顺序和关联。馆藏 ID 使用 `M` 加三位数字，涂装建议采用 `w-描述`，同时兼容旧编辑器生成的数字 ID。
-- 馆藏使用 `id`、`room`、`series`、`name`、`searchText`、`image`，可另有 `english`、`progress`、`thumbnail`、`additionalImages`、`photoNotes`。作品使用 `id`、`name`、`status`，按需要添加照片字段及 `collectionId`。分类 JSON 顶层键是路由使用的展厅 ID，`all` 用于馆藏总览。
-- 图片路径相对于网站根页面。馆藏与作品分别使用 `assets/images/collection/` 和 `assets/images/gallery/`。文件名使用小写 ASCII、连字符和稳定 ID，附图用 `-angle-N`。重复照片复用同一路径。
-- 源文件引用二进制资源。Base64 只用于在浏览器内生成离线文件；勿将导出的 HTML 提交到仓库。
-
-## 代码与验证
-
-- `js/app.js` 负责数据、路由、筛选、作品列表和详情。编辑器事件放在 `js/editor.js`，离线打包放在 `js/export.js`。
-- 使用双引号、两空格缩进及相对路径。站点脚本也会内联到离线文件，保持脚本可在 `file:` 下使用；增加 CSS 或脚本入口时验证独立 HTML 从离线状态打开和再次导出。
-- 运行 `node scripts/maintain.mjs check` 并用 `node scripts/serve.mjs` 预览相关页面。涉及交互时检查桌面和移动端；涉及图片或数据结构时核对数量、ID、关联及照片顺序。
+1. 核对最新版本，阅读 README.md 与 _source/works.json，按 ID、模型名称和图片摘要查重。保持原始 ID、编号、关联字段、数组与照片顺序。不要把同件模型的场景照分成另一件作品。
+2. 只纳入已完成模型，保留主图、地台和原构图。新图放在 assets/images/gallery/，每张图片增加匹配的 views 记录。区分 studio 实拍、scene 场景和 detail 真实特写。禁止公开购买、库存、私人笔记和定位数据。
+3. 编号按确认的完工顺序分配。新增作品用当前最大编号加一，之后不随排序变化。完成时间支持 YYYY 或 YYYY-MM-DD。近似日期设置 approximate。无依据就留到年份，不根据提交日期猜测。
+4. 基础信息只显示中英文名称与一行品牌、系列。编号保留。日期只上年表。不要恢复未涂模型、馆藏图鉴、品牌筛选或访客添加图片入口。首页精选独立编辑 _source/curation.json。
+5. 修改源数据后运行 node scripts/maintain.mjs build 生成公开 JSON 和 WebP 缩略图。不要直接手改 data/works.json。提交前运行 node scripts/maintain.mjs check 和 node --test scripts/test-viewer.mjs。脚本保持原生 JavaScript、双引号、两空格缩进与相对路径。
+6. 检查手机与电脑首页、作品长廊、年表、相邻作品链接、所有照片与触控操作。新增脚本、样式或字体时一并验证 scripts/offline.mjs 打包结果和再次保存。禁止把内嵌图片的离线版放入项目或部署目录。
+7. 发布时只提交被授权的目标。预览与公开链接分别验收，不将预览成功当成正式上线。

@@ -13,7 +13,7 @@ const types = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".avif": "image/avif",
-  ".woff": "font/woff"
+  ".woff": "font/woff", ".svg": "image/svg+xml"
 };
 const server = createServer(async (request, response) => {
   try {
