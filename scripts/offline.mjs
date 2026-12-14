@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const output = resolve(process.argv[2] || "../infinity-offline.html");
 process.chdir(fileURLToPath(new URL("../",import.meta.url)));
 assert(!output.startsWith(process.cwd()+"/") && output.endsWith(".html"),"把离线副本存到发布目录外");
-const read = f => fs.readFileSync(f,"utf8");
+const read = f => fs.readFileSync(f.split("?")[0],"utf8");
 const type = {".webp":"image/webp",".jpeg":"image/jpeg",".jpg":"image/jpeg",".png":"image/png",".svg":"image/svg+xml",".woff":"font/woff"};
 const embed = f => "data:" + type[extname(f)] + ";base64," + fs.readFileSync(f).toString("base64");
 let html = read("index.html")

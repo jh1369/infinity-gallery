@@ -311,7 +311,7 @@
   }
   let lastOrigin = "works";
   async function boot() {
-    const data = window.INFINITY_DATA ?? await fetch("./data/works.json").then(res => res.json());
+    const data = window.INFINITY_DATA ?? await fetch("./data/works.json?v=2.0.1", {cache:"no-cache"}).then(res => res.json());
     works = data.works.slice().sort((a,b) => b.completed.localeCompare(a.completed) || b.number-a.number);
     for (const w of works) byId.set(w.id,w);
 
